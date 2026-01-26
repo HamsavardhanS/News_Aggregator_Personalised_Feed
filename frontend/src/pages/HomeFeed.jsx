@@ -13,7 +13,7 @@ const HomeFeed = () => {
     const [selectedSentiment, setSelectedSentiment] = useState('All');
     const [groupedArticles, setGroupedArticles] = useState({});
 
-    const categories = ["For You", "Technology", "Politics", "Sports", "Cinema", "Business", "Lifestyle", "Health", "Science"];
+    const categories = ["For You", "Technology", "Politics", "Sports", "Entertainment", "Business", "Lifestyle", "Health", "Science"];
 
     useEffect(() => {
         const fetchFeed = async () => {

@@ -153,7 +153,7 @@ public class NewsIngestionPipelineService {
                 return "Business";
             if (s.contains("entertainment") || s.contains("hollywood") || s.contains("variety")
                     || s.contains("deadline"))
-                return "Cinema";
+                return "Entertainment";
             if (s.contains("nature") || s.contains("science") || s.contains("space.com") || s.contains("phys.org"))
                 return "Science";
         }
@@ -179,10 +179,10 @@ public class NewsIngestionPipelineService {
                 ".*\\b(market|stock|economy|inflation|bank|trade|finance|investment|revenue|profit|ceo|industry|shares|nasdaq|crypto|bitcoin|currency|startups|deal|shopping|price|sale|discount|wayfair|walmart|target|fed|recession|tax|budget)\\b.*"))
             return "Business";
 
-        // Cinema (Entertainment)
+        // Entertainment
         if (txt.matches(
                 ".*\\b(movie|film|music|star|celebrity|actor|actress|hollywood|bollywood|director|box office|netflix|theater|drama|series|show|cinema|oscars|grammy|tv|hbo|disney|marvel|streaming|concert|album|song)\\b.*"))
-            return "Cinema";
+            return "Entertainment";
 
         // Health
         if (txt.matches(

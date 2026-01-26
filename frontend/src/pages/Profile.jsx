@@ -15,7 +15,8 @@ const Profile = () => {
         name: '',
         email: '',
         phoneNumber: '',
-        dateOfBirth: ''
+        dateOfBirth: '',
+        preferredCategories: []
     });
     const [history, setHistory] = useState([]);
     const [isEditing, setIsEditing] = useState(false);
@@ -36,7 +37,8 @@ const Profile = () => {
                     name: data.name || user.username || '',
                     email: data.email || user.email || '',
                     phoneNumber: data.phoneNumber || '',
-                    dateOfBirth: data.dateOfBirth || ''
+                    dateOfBirth: data.dateOfBirth || '',
+                    preferredCategories: data.preferredCategories || []
                 });
 
                 // Fetch History
@@ -50,7 +52,8 @@ const Profile = () => {
                     name: user.username || '',
                     email: user.email || '',
                     phoneNumber: '',
-                    dateOfBirth: ''
+                    dateOfBirth: '',
+                    preferredCategories: []
                 });
             } finally {
                 setLoading(false);
@@ -62,10 +65,11 @@ const Profile = () => {
     const handleSave = async () => {
         setSaving(true);
         try {
-            await apiClient.put(`/ users / ${user.id} `, {
+            await apiClient.put(`/users/${user.id}`, {
                 name: profile.name,
                 phoneNumber: profile.phoneNumber,
-                dateOfBirth: profile.dateOfBirth
+                dateOfBirth: profile.dateOfBirth,
+                preferredCategories: profile.preferredCategories
             });
             setIsEditing(false);
         } catch (e) {
@@ -191,6 +195,45 @@ const Profile = () => {
                                 </div>
                             )}
                         </div>
+                    </div>
+
+                    {/* Interests / Categories */}
+                    <div>
+                        <label className="block text-xs font-semibold text-gray-500 dark:text-slate-500 uppercase tracking-wider mb-2">Your Interests</label>
+                        {isEditing ? (
+                            <div className="flex flex-wrap gap-2">
+                                {['Technology', 'Business', 'Politics', 'Science', 'Health', 'Sports', 'Entertainment', 'Lifestyle'].map(cat => (
+                                    <button
+                                        key={cat}
+                                        onClick={() => {
+                                            const current = profile.preferredCategories || [];
+                                            const newCats = current.includes(cat)
+                                                ? current.filter(c => c !== cat)
+                                                : [...current, cat];
+                                            setProfile({ ...profile, preferredCategories: newCats });
+                                        }}
+                                        className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition ${(profile.preferredCategories || []).includes(cat)
+                                                ? 'bg-blue-100 dark:bg-blue-900 border-blue-200 dark:border-blue-700 text-blue-700 dark:text-blue-300'
+                                                : 'bg-gray-50 dark:bg-slate-800 border-gray-200 dark:border-slate-700 text-gray-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-700'
+                                            }`}
+                                    >
+                                        {cat} {(profile.preferredCategories || []).includes(cat) && '✓'}
+                                    </button>
+                                ))}
+                            </div>
+                        ) : (
+                            <div className="flex flex-wrap gap-2">
+                                {(profile.preferredCategories && profile.preferredCategories.length > 0) ? (
+                                    profile.preferredCategories.map(cat => (
+                                        <span key={cat} className="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-full text-xs border border-slate-200 dark:border-slate-700">
+                                            {cat}
+                                        </span>
+                                    ))
+                                ) : (
+                                    <span className="text-gray-400 dark:text-slate-600 text-sm">No specific interests set.</span>
+                                )}
+                            </div>
+                        )}
                     </div>
                 </div>
 

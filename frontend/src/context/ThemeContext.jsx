@@ -8,7 +8,7 @@ export const ThemeProvider = ({ children }) => {
         if (localStorage.getItem("theme")) {
             return localStorage.getItem("theme");
         }
-        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        return "dark"; // Default to dark mode as requested
     });
 
     useEffect(() => {
