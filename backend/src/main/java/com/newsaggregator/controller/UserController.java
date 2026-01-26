@@ -38,8 +38,8 @@ public class UserController {
             user.setPhoneNumber(userUpdates.getPhoneNumber());
         if (userUpdates.getDateOfBirth() != null)
             user.setDateOfBirth(userUpdates.getDateOfBirth());
-
-        // Preserve other fields or handle them as needed
+        if (userUpdates.getPreferredCategories() != null)
+            user.setPreferredCategories(userUpdates.getPreferredCategories());
 
         return userRepository.save(user);
     }

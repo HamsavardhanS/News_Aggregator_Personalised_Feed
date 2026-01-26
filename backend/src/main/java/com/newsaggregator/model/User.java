@@ -27,8 +27,13 @@ public class User {
     @Column(nullable = false)
     private String password;
 
-    @Column(columnDefinition = "TEXT")
-    private String preferredCategories; // JSON or CSV string
+    @com.fasterxml.jackson.annotation.JsonIgnore
+    @Column(name = "preferred_categories", columnDefinition = "TEXT")
+    private String preferredCategoriesStr; // stored as CSV
+
+    @Transient
+    @com.fasterxml.jackson.annotation.JsonProperty("preferredCategories")
+    private java.util.List<String> preferredCategories; // exposed as JSON array
 
     @Column(columnDefinition = "TEXT")
     private String favoriteSources; // JSON or CSV string
@@ -41,14 +46,24 @@ public class User {
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
-    @PrePersist
-    protected void onCreate() {
-        createdAt = LocalDateTime.now();
-        updatedAt = LocalDateTime.now();
+    @PostLoad
+    private void onLoad() {
+        if (preferredCategoriesStr != null && !preferredCategoriesStr.isEmpty()) {
+            preferredCategories = new java.util.ArrayList<>(java.util.Arrays.asList(preferredCategoriesStr.split(",")));
+        } else {
+            preferredCategories = new java.util.ArrayList<>();
+        }
     }
 
+    @PrePersist
     @PreUpdate
-    protected void onUpdate() {
+    protected void onSave() {
         updatedAt = LocalDateTime.now();
+        if (createdAt == null)
+            createdAt = LocalDateTime.now();
+
+        if (preferredCategories != null) {
+            preferredCategoriesStr = String.join(",", preferredCategories);
+        }
     }
 }
