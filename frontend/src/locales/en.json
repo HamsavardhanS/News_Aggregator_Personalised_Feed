@@ -1,0 +1,27 @@
+{
+    "nav": {
+        "home": "Home",
+        "trending": "Trending",
+        "search": "Search",
+        "saved": "Saved",
+        "profile": "Profile",
+        "login": "Login",
+        "sources": "Sources"
+    },
+    "home": {
+        "title": "Your Personalized Feed",
+        "subtitle": "News tailored to your interests.",
+        "for_you": "For You"
+    },
+    "common": {
+        "read_more": "Read More",
+        "loading": "Loading..."
+    },
+    "profile": {
+        "title": "User Profile",
+        "settings": "Personalization Settings",
+        "history": "Reading History",
+        "logout": "Logout",
+        "save": "Save Preferences"
+    }
+}
